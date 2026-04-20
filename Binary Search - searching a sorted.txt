@@ -1,0 +1,19 @@
+Binary Search - searching a sorted list, checking if its greater than or less than pivots to find it. keeps dividing search space in half tc = ologn , sc = 1, 
+
+quadratic sorting algorithms
+bubble sort - n2, stable, adaptive, in place?
+	comparing neighbors, running up full list n 	times one by one, pushes high numbers up
+selection sort - n2, not stable, not adaptive, in place?
+	repeatedly finding next biggest or smallest and 	moving it to the beginning or end respectively, 	reducing index
+insertion sort -n2, stable, adaptive, in place?
+	sorts bottom up, will have sorted and unsorted 	side, pick one from unsorted and find its 	location in sorted, starts at pos 1 not 0
+cocktail - i.e. bubble with alternating directions, making swaps
+
+
+merge sort - not adaptive, bc = nlogn, ac = nlogn, wc = nlogn, sc = n, stable, not in place
+	merging after recursion 2 into 1 new one
+quick sort - adaptive, bc = nlogn, ac = nlogn, wc = n2, sc = logn, not stable, in place
+	if its less than switch it, medium is pivot, making 	swaps comparing and switching l and r
+
+
+**The sorting algorithms in which the order of elements affects the time complexity of the sorting algorithm is known as an adaptive sorting algorithm.

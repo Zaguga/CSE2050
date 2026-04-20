@@ -1,0 +1,10 @@
+
+
+ Your tests should check a few things whenever you add or remove a process:
+ • that the length of the queue is correct
+ • that the head is the correct process
+ • for each process in the queue, that:
+	– this is the expected process
+	– process.link is the expected value
+	– process.prev is the expected value
+It’s helpful to factor out the last three bullets into their own method, since it will be called frequently. For instance, your test might look like this:

@@ -1,0 +1,71 @@
+Module 4 - Linear Data Structures
+
+Abstract Data Type - ADT
+	stack, queue, linked lists
+	- list theories
+
+stack = sticky notes (where insertion and deletion always happens at the end) #example of a wrapper, adding more things ontop of list, can't pop(i) anymore
+	Last in First Out (LIFO)
+	Operations: Push(a), Pop(), Top() or Peek(), IsEmpty(), Peek(), Len()
+- call stack, undo in an editor, balanced parentheses, back tracking
+- recursion?????
+	
+- shifting occurs it cost is linear
+
+
+queue = like a line of people (added to the end, taken from start)
+	First in First Out or Last in Last Out (FIFO)
+	Operations: Enqueue(x), Dequeue(), Front() or Peek(), IsEmpty(), Len()
+- improve dequeue by using variable head that keeps track of the index to use so we dont need to shift everything over and keep using pop(0), using the head way doesn't actually delete anything of the list so in a sense is just iterating through the list, you could go back in the queue or restart the queue technically, using head to "dequeue" now time is o(1)
+	- to not waste memory, once it reaches half of the list, delete the first half to make list shorter (its like chunking the dequeuing instead of shifting after every element)
+	- use try: and except (that gives an DIY error) for pop, as a safety net if the list is empty
+
+what if we want to pop items in the middle? can we beat o(n)?
+
+
+log n time:
+	- searching sorted lists
+	- more you increase it the less posibilies you have
+	- dont always assume for or while loops are n, bc the for could be dividing by 2, instead ask how many times is the loop looping
+	- 
+
+
+look more into nlogn and log n ( log when it exponentially decreases)
+
+
+
+
+
+
+
+
+2/13/25
+#BIG O NOTATION IS LIKE REACTION RATES O(1) IS ZERO ORDER, O(n) IS FIRST ORDER
+LinkedList
+	operations = add_first O(1), add_last O(1), remove_first O(1),remove_last O(n)
+
+acess last node -> iterate through list through links until list is None, set second to last node link to node O(n) time
+	CAN fix it by keeping track of the tail, change tail variable to new node, but need to iterate through to get second to last node so 
+
+
+Implementing a queue with a linked list: more efficient than with a normal list
+ to enqueue -> addlast
+to deque - > remove first
+
+Doubly-linked list:
+- linked both directions with both a next link and previous link
+- can find first and last node by checking if previous or next links are None
+#write the doubly-linked list from scratch
+- 
+
+
+
+
+
+
+
+
+
+	
+	
+

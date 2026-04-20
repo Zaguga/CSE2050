@@ -1,0 +1,63 @@
+Module 5 - Recursion and Dynamic Programming
+
+calling method inside method
+if statement to prevent infinite loops (with a base case and recursive case)
+call stack
+3 common mistakes:
+	no base case
+	no progress towards the base case (ex. i-1)
+	using up too many resources
+recursion compared to a basic for loop is no more efficient, both o(n)
+	(iterative vs recursion)
+recursive infinite loops causes:
+	no base case
+	circular dependency
+	a = [2]; b = [2]; A.append(A); B.append(B); A==B (lists inside of lists, it will go on for ever, like that inception photo of johns food)
+
+Fibonacci numbers:
+number is sum of previous 2 numbers
+
+
+collapse repeated calculations by memorization, storing cache to remember calculations, if its not in that cache dictionary compute it.
+
+
+
+Question when writing test cases. Should we also try to reduce repetition say creating test lists over and over? is using the @class method set up and break down methods the only way?
+
+
+
+Lecture 2:
+benefits of using recursion:
+1. simplifies complex problems
+2. natural fit for divide and conquer
+3. readable code
+4. reduces the need for state management
+draw backs:
+1. memory usage
+2. stack overflow
+3. time use
+4. can be harder to debug
+
+
+Fibonacci example, factorial example, code example,
+
+
+
+Using mutable default arguments
+
+def foo(a)
+   a = a +1
+
+main
+   a = 10
+however
+def foo(a)
+   a = {1:3}
+main
+   print a 
+   #a = {1:}
+ 
+
+
+
+

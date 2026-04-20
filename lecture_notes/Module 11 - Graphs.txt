@@ -1,0 +1,29 @@
+Graphs
+(1,2) == (2,1) FALSE -- tuple
+{1,2} == {2,1} TRUE -- set (unordered), mutable
+
+G = (V,E)
+   G = graph
+   V = vertices (locations/points)
+   E = edges (set of edges, or pairs of elements of V)
+
+G= ((1,2,3,4), ((1,3), (2,4), (3,4), (4,3)) - ordered/directions
+G= ((1,2,3,4), ({1,3}, {2,4}, {3,4}) - unordered/undirected
+
+only for directed
+neighbors = 1 =>3
+	  = 2 => 4
+	  = 3 => 1,4
+in degree
+out degree
+self loop - edge to itself (lwk recursion)
+multi edge - lwk double bond
+
+
+
+set is mutable but can only store immutable elements so a set of sets to print it would throw an error
+- in python we have a frozen set, which is an imutable set
+
+another example is you cannot store in a set a list
+
+store with adjacency set, dictionary of V: set of neighbors

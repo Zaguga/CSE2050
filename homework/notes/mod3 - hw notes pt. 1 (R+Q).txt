@@ -1,0 +1,226 @@
+mod3 - hw notes (Reading + Quiz)
+
+READING NOTES......
+------Chapter4TestingCode------
+
+Writing tests - test behavior, not implementation
+
+assert(*conditionalStatement*) #raises an error if the CS is False, otherwise programs continues as usual
+
+reason for writing tests:
+- assertions are much better than just printing because you don't have to manually check to see if it printed the right thing
+- people have a tendency to delete old print statements to reduce clutter in their test output, however deleting tests after they pass is a very bad idea (you can break something that used to work with new code)
+
+unit tests
+- individually testing certain parts of code, mostly testing specific functions (methods) of your code
+- python has a built-in package called unittest
+- use with import unittest and import your code you are testing with from class import function
+- test class is a separate file
+- the class ^ needs to be an extention or child of the unittest.TestCase class by having it as a parameter to the class
+- unittest.TestCase  a class in the module unittest
+
+
+EXAMPLE TEST FILE
+import unittest
+from dayoftheweek import DayOfTheWeek
+
+class TestDayOfTheWeek(unittest.TestCase):
+	def testinitwithabbreviation(self):
+		d = DayOfTheWeek('F')
+		self.assertEquals(d.name(), 'Friday)
+		
+		d = DayOFTheWeek('Th')
+		self.assertEquals(d.name(), "Thursday')
+
+unittest.main()
+
+
+
+Test-Driven Development (TDD)
+- write the tests before you write the code
+Red-Green-Refactor (RGR)
+- red: the tests fail
+- green: you write to code to pass the tests
+- refactor: clean up the code, DRY (often done with making methods to call with different inputs instead of repeating code for a different variable)
+
+What to test
+- test the code to work correctly
+- test to make sure it fails when used incorrectly
+- try to break your code with edge cases
+- write specific tests to reveal bugs
+- test the public interface
+- test classes individually
+
+Its faster to code slowly and carefully testing each piece of the puzzle than coding all at once without testing and having to go through all of your code to find what is causing the error. 
+- improve code maintainability
+
+------Chapter5RunTimeAnalysis------
+
+different functions with same behavior/semantics - different runtime/efficiency
+
+runtime varies slightly due to the computer also running other things (unchangeable) or based on the speed of the computers processor
+- run multiple trials of time tests and take the average
+	import time
+	def timeFunction()
+		start = time.time()
+		operation()
+		stop = time.time()
+		return stop-start
+
+* iterating and comparing over lists with two for loops, have for i in range (1,n): for j in range(i): to not have duplicates
+
+- reducing lines of code doesn't directly reduce time
+- using different methods/ways to get a desired output such as checking for duplicates in a list can reduce time or increase time based on our initial method/way of doing it
+- RUN TIME DEPENDS ON THE SIZE OF INPUT, time goes up as length/size goes up
+- relationship of the speed of the code in relation to increasing k or the number of inputs
+
+* sum of 1 to k can be rewritten as k(k+1)/2 (i understand why we learn calculus for cs now unfortunately), reducing time by far, and as k increases, it doesn't slow down
+
+runtime != running time
+- running time = number of atomic operations, can correspond to real amount of time though
+	- atomic operations = arithmetic and Boolean operations, variable assignment, accessing the value of a variable form its name, branching (jumping to parts of code like with if/for/while), calling a function, returning from a function
+	-list of asymptotic running time for common operations:
+		- be aware of which operations on collections produce a new copy of the collection, like concatenation and slicing both produce a new collection and thus running times are proportional to the length of the newly created collection
+		- one can see the reason for the running times by understanding what work the algorithms must do and also how the data structure is laid out in memory
+		
+
+
+
+Operation Name Code Cost(a general average can sometimes take longer)
+List Operations------------------------------
+index access L[i] 1
+index assignment L[i] = newvalue 1
+Append L.append(newitem) 1
+Pop (from end of list) L.pop() 1
+Pop (from index i) L.pop(i) n − i
+Insert at index i insert(i, newitem) n − i
+Delete an item (at index i) del(item) n − i
+Membership testing item in L n
+Slice L[a:b] b − a
+Concatenate two lists L1 + L2 n1 + n2
+Sort L.sort() n log2 n
+Dictionary Operations------------------------
+Operation Name Code Cost
+Get item D[key] 1
+Set item D[key] = value 1
+(key) membership testing key in D 1
+Delete an item by its key del D[key] 1
+Set Operations------------------------------- #similar to dictionaries in their coolness
+Below, let nA be the size of set A and let nB be the size of set B.
+Operation Name Code Cost
+Add a new item A.add(newitem) 1
+Delete an item A.delete(item) 1
+Union A | B nA + nB
+Intersection A & B min nA, nB
+Set differences A - B nA
+Symmetric Difference A ∧ B nA + nB
+
+- duplicating a list takes o(n) time
+- L.pop[0] has time complexity of O(n), bc popping an element from the beginning of the list requires shifting all subsequent elements one position to the left to fill the gap
+- taking the last element of a list is O(1)
+- consider while loops like for loops in counting running time
+- max(L) = O(n)
+- L + L = O(n)
+- L[10:20] = O(k) where k is 20-10, but an example of constant
+- L[10:n//2] = O(k), but k is dependent on n so its also O(n)
+- Let L1 and L2 be Python lists that both have size n. What is the running time complexity of the following function?
+		def have_common_item(L1, L2): 
+      			for i in L1: 
+          			   if i in set(L2): 
+              				   return True 
+      			return False
+	Answer = O(n^2)
+
+
+
+- goal is to predict order of growth or rate of growth with asymptotic analysis not find the exact time, want to see how the time changes relative to different operations or input sizes
+- the size of the input refers to the number of bits needed to encode it (making generalized assumptions along the way)
+- focus on the worst case or upper bounds for running times, likely to have an algorithm running time better (less) than the analysis prediction
+- formal mathematical definition that allows us to ignore constant factors is called the big-O notation, think of the time as a graph what degree or type of function it would be
+- formal definition of big-O notation: given (nondecreasing) functions f and g, we say f(n) = O(g(n)) if there exist constants c and n(knot) such that for all n>n(knot) we have f(n) <=cg(n)
+	1. the big-O hides constant factors. Any term that does not depend on the size of the input is considered a constant and will be suppressed in the big-O
+	2. the big-O tells us about what will eventually be true when the input is sufficiently large
+
+^^^ kinda over complicates it in the explanation, basically just looking at what type of graph the time of the operations take as the input size n increases or approaches infinity if you will
+
+Common big-O functions:
+Constant = O(1)
+Logarithmic = O(logn) #no base for logarithms bc it doesn't matter
+Linear = O(n)
+n Log n = O(nlogn)
+Quadratic = O(n^2)
+Polynomial = O(n^k) for some constant k
+Exponential = O(2^n) #different from 2^(O(n))
+Factorial = O(n!)
+
+EXAMPLES:
+1.
+def f002(L):
+	newlist = [] # 2 creating a new list and variable assignment
+	for i in L: # loops n times
+		if i % 2 == 0: # 1
+			newlist.append(i) # 1 (append is constant time on lists)
+	return newlist # 1 return
+
+Answer: 2n + 3 -> O(n)
+
+2.
+def f003(L):
+	x = 0 # 1
+	for i in L: # loop n times
+		for j in L: # loop n times
+			x += i*j # 3 two arithmetic operations and assignment
+	return x # 1
+
+Answer: 3n^2 + 2 -> O(n^2)
+
+3.
+def f004(L):
+	x = 0 # 1
+	for j in range(1,len(L)) # loops n-1 times
+		for i in range(j) # loops j times
+			x += L[i] * L[j] # 5 two list accesses, two arithmetic operations and assignment
+	return x # 1
+Answer: 2+sum from i=1 to n-1 of 5i = 2+5 times the sum of i from i+1 to n-1 = 2 + 5n(n-1) over 2 ==> O(n^2) #calculus sum solving, common, worth recognizing both in code and mathematical expression
+
+
+BONUS-----------------------------------------------------
+time module (import time) #ez w
+any(iterable)
+- the any() function checks if any element in an iterable (list,tuple, dictionary) is True. If at least one element is True any() returns True, if all elements are False or iterable is empy returns False
+- use any() when you need to check if at least one element in a collection satisfies a specified condition, its often used in conditions and loops to simplify code
+- costumize with list comprehension statement
+	my_list = [1,2,3,4,5]
+	result = any(x==3 for x in my_list)
+	print(result) #output: True
+
+	OR
+
+	def any(iterable): #general method structure
+		for element in iterable:
+			if element:
+				return True
+		return False
+
+
+HW BONUS-------------------------------------------------
+Writing costs of a function with comments alongside code:
+
+example function:
+def sum_n(n):						#costs
+   '''returns the sum of the first n integers''' 	#
+   total = 0						#1
+   for num in range(n):					#n*
+      total = total+num					#2
+   return total						#1
+
+						#1+2n+1 = 2n+2 = O(n)
+
+explanation:
+n's = for,while, or iterating/acessing from a non set or dictionary collection like a list (has to search through eat element)
+anything inside a for or while loop is multiplied by n hence the n*
+so a for loop(for loop)(total=total+num) would be a n*n*2 = 2n^2
+
+read, add, write each have a 1, so.....
+total = 0 reads and sets so its 1
+total = total+num reads and adds so its 2

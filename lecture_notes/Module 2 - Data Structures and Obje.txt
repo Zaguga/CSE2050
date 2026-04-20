@@ -1,0 +1,126 @@
+Module 2 - Data Structures and Object Oriented Design
+
+class Student: #most times need self keyword as first parameter
+	__init__(self, name="unknown"): #constructor with self and a default parameter if none given, if given, it gets overwritten
+		school = "UConn" #class variable
+		self.name = name #instance variable
+
+
+def get_name(self): #can use constuctor variables with self.
+	print(self.name)
+
+
+- get constructor variables
+- objectname.variablename
+- objectname.methodname(with parameters if needed)
+
+
+def method(self, class)
+
+#in main
+st1.method(class)
+
+st1 is self, class is class
+
+
+
+#python to string mythod called a magic method and dunder method bc of the __
+def __str__(self):
+	print(...)
+
+def __add__(self, other):
+	#whatever you want it to do when 2 student objects are added, think like how int class works or string class as a comparision, or other
+	#gets triggered by +
+	#__mul__ gets triggered by *
+	#overload, give them new functions in terms of the class you made, so each time you use it it makes the comparison or does what you tell it to, with comparing it will #always compare the same attribute you choose, like for students comparing their names with self.name
+	#OMFG the .OTHER is like what you used for the suika game to use this and that to compare the two game objects
+
+
+
+#self
+#you can make self any word, so instead of self to start a method for the student class you could make it self, first parameter is always the instance parameter
+#to define a static method that is not particular to a instance, and class method ( look up for funsies)
+
+
+#access dunder + made methods with print(dir(object))
+- what happens with st1.age vs st1.__age__ 
+
+-------------------------------------------------------------------
+
+Abstraction - hiding unnecessary information from user #simplification
+
+Encapsulation - a characteristic to bind data members and functions in a single unit or partitioning the attributes into public and private #categorizing data
+
+#Inheritance
+class Parent:
+class Child(Parent):
+class Pet(Child, Parent): #extention of parent class, has all the attributes (variables and methods) but expands or extends it
+
+
+class Parent:
+	def __init__(self, parameter)
+		#things
+class child:
+	def __init__(self, parameters):
+		super.__init__(self, parameter)
+		#extra new things
+
+
+use objects of a class in another object class call #adress and person example, pass address as a parameter in person class
+composition, "has a" relationships
+
+duck typing
+- functions across classes can have the same name and do different things and it wont break like java
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

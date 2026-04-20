@@ -1,0 +1,53 @@
+mod 9 Trees
+
+L1:
+tree, children + parent, root + leaves, internal nodes, siblings, edge, path, depth, height
+
+Binary Trees
+- full: each has 2 or 0 children
+- complete: all levels except deepesr level are filled, add from left to right filling before going to next node (not required but might be general rule)
+
+tree traversals
+- preorder - root - left - right
+- in order - left - root - right ***
+- post order - left - right - root
+
+FOR EXTRA PRACTICE: tree traversal/tree visualizer********
+
+store tree
+i = [c, [a, [b], [d], [e]], [o, [x]]]
+
+
+generator, function that yields something instead of returning
+- a function iterator using next that holds where it was between calls instead of killing the function like return does and going back to factory settings if you will
+
+Binary Search Tree
+c>a
+b<=a
+     a
+  b    c
+
+
+
+
+L2:
+- in order traversal of bst gives you elements in ascending order
+- weight of a node is 1 for itself +1 for each child connected to it, and each child going down
+removing
+- removing from tree, you either shift things up, or swap the largest on left or smallest on right, and shift whats necessary, look to shift the left side first generally, or whatever one is simpler
+- left once then all right
+searching
+- returned last node if not found
+- rehashing but retreeing -- called balancing trees
+right rotation
+left rotation
+- old right becomes new left
+
+weight balanced, height balanced
+avl trees are height balanced trees, same rotations, but when you rotate is different
+- ologn is time complexity of balancing trees
+
+
+
+
+

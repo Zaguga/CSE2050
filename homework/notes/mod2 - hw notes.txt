@@ -1,0 +1,83 @@
+Module 2 homework ch 3 reading notes:
+
+
+!!! need clarification on static vs class methods in python (and what comparisons to java to make to remember them)
+
+dunder/magic methods:
+__whatevername__
+- can overload existing functions like add to give adding two of your own created objects a specific outcome
+- required a __str__ method to get string returns of say vector print(u + v) would give just a memory location bc it only knows how to add ur objects not print them, so you also need to specify a print function execution with the dunder method __str__ like a java to string method
+
+
+fun little extra thing:
+String formatting
+def __str__(self):
+	return "(%f, %f)" %(self.x, self.y)
+#"(%f,%f)" - "" string formatting, %f placeholders, %operator for string formatting
+	#for integers you would use %d or %i
+	#for specific floats %.2f
+	#for str %s
+
+ENCAPSULATION:
+	1. organizing in classes
+	2. public vs private (start with _) - put lowkey pointless in python
+
+!!!name mangling?
+
+INHERITANCE (Parent-Child classes) and "IS A" RELATIONSHIPS: (passing objects of another class as a parameter/attribute of another class object instance)
+- child is an extension of the parent class inheriting all attributes and methods from the parent class
+- it starts in the child class to look for a method or attribute/variable and it goes to the parent class up the hierarchy until it finds it. so parent methods could be overwritten in child classes if necessary, like how we overload double __ methods
+- we also overload the __init__ method but we also extend that method from the parent by doing super().__init__(parameters) or explicitly name the parent class Parent(if any parameters).__init__(parameters)
+- super() goes 1 up in the hierarchy or called method resolution order (MRO)
+
+# reason for using classes like this it to "keep code DRY (dont repeat yourself)" to keep debugging easier and making a change in one place doesn't mean you need to go in and make that change in 100 different places creating more opportunity for error. 
+
+DUCK TYPING:
+- more helpful in other languages bc of pythons polymorphism that allows any type of object to be passed into a function
+- can use another object in a class as long as it also has a method ur calling it for it will work, you dont need it to be a child of the parent class as an example but if theres a method in the "parent" class and you pass an object of another class, it can still work
+- duck typing is about determining the suitability of an object by its behavior (it doesn't need to be a specific object type to work, bc python isn't stubborn about types
+- different than has a relationships, is more similar to is a relationships
+
+"HAS A" RELATIONSHIPS:
+- where a class stores an instance of another class
+- or one of a classes attributes in an object
+- passing objects as parameters 
+
+
+-----------------------------------------------------------
+
+module 2 homework video quiz notes:
+
+- __le__ (less than equal to) and __lt__ (less than)
+- view attributes with dir()
+- start class names with uppercase letter #standard
+- Vector.add(u,v) == u.add(v) != u+v #custom method
+- Vector.__add__(u,v) == u.__add__(v) == u+v #magic method
+
+- inheritance -> is a (gets everything)
+- composition -> has a (gets an instance of that class as an attribute) #question, can you access things about that object you are passing in the class of the instance that "has it"
+	def __init__(self):
+		self.tires = tires()
+		self.motor = motor()
+
+
+INHERITANCE - CODING - QUIZ (still need to do)
+
+- private attributes are a should not not cannot, they are accessable by the user, but they shouldn't (why its lowkey useless in python code, but important as a fundamental coding concept)
+- but you are free to use the private attributes within the class
+- "private" attributes make getter/setter functions necessary #which are the correct way to access the private variables
+- __str__ magic method needs to return a string, you print it by calling it with print(objectname)
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+

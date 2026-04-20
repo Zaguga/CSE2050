@@ -1,0 +1,29 @@
+a = [1,2]
+b = [1,2]
+a ==b true
+a is b false
+
+a = 1
+b = 1
+a==b true
+a is b true
+
+overloading/polymorphism
+has a - composition
+is a - inheritance
+
+red green refactor
+
+omega = best
+o = worst case
+theta = average
+
+graphs of time complexities and their names
+
+any() - function
+
+
+ADT's
+o(1) lazy updates (what fixes shifting causing o(n))
+
+dunder methods

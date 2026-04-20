@@ -1,0 +1,188 @@
+mod3 - hw notes pt. 2 (V)
+
+
+
+V1 - TDD:
+assert(True) and assert True are both work
+	RED - write a test, run your code. it fails.
+	GREEN - modify your code until it passes.
+	REFACTOR - clean up your code: keep it D.R.Y.
+can simply write tests and code in same file with the tests under __name__ = '__main__' and the code in classes (but we want to use unittest for assignments in a separate file)
+
+
+
+
+
+
+
+V2 - UNITTEST:
+- anything in __name__ = '__main__' will not be run if the code file is imported, only if it is the file being run (vs used)
+- only test things in the public interface
+- if an assert fails the code will stop running (so if you have a print after the assert that says 'tests passed' it will only print once all the above tests pass
+
+to use unittest: 
+1) import unittest
+2) import classes to test
+3) define a new class for every class you want to test these must inherit from the class unittest.TestCase (meaning unittest.TestCase goes in the parameter) (test classes should extend the unittest.TestCase)
+	- all test methods need to start with the word test 
+	- and have parameter (self)
+	- use asserts like self.assertEqual(x,y)
+4) create one method per test case
+5) run unittest.main() in __name__ = '__main__' 
+
+- unlike with normal assert statements, with the unittest package all tests are tested and will show the errors in both tests
+
+TFFTFTF - 100
+
+
+
+
+
+V3 - ATOMIC OPERATIONS - LISTS:
+- running time depends on hardware(CPU,RAM,GPU) and Software(Multitasking OS, Python implementation 32v64 bit) and environment (Temp/humidity effects hardware - bc electrons) and the algorithm
+Algorithm:
+   - how long does each step take (atomic operations)
+   - how do we add steps? running time
+   - what is the bottle neck (big O notation)
+
+Lists atomic operations (O(1) cost):
+	L[i], L[i] = newValue, L.append(newitem), L.pop()
+Lists NON-atomic operations:
+	L.pop(i) = O(n-i) have to shift over all surrounding elements, 	insert(i,newitem) = O(n-i)
+	del(i) = O(n-i) #sum of atomic operations to get there
+
+	item in L = O(n) #assuming worse cast operation as a bound
+	L[a:b] = b-a
+	L1 + L2 = n1 + n2
+	L.sort() = nlogb2(n)
+
+   	len(L) = O(1) #because python keeps track of the length of lists
+
+
+
+
+
+
+
+
+V4 - RUNNING TIME ANALYSIS - sum_k:
+#example code
+def sum_k(k):
+	total=0			#1
+	for i in range(k+1):	#k+1*
+		total+=i	#1        #QUESTION
+	return total		#1
+				#k+3
+def sum_k2(k):
+	return k/2 * (k+1)	#3
+				#3
+
+#THING TO KNOW
+summing numbers => n/2 * (n+1) ex. first 6 = 21, 6/2 = 3 3*7 = 21
+same equation also (n^2 + n)/2
+
+
+
+
+
+
+
+
+V5 - RUNNING TIME ANALYSIS - DUPLICATES:
+def duplicates_1(L):
+	n = len(L)
+	for i in range(n):
+		for j in range(n):
+			if i!= j and L[i] == L[j]:
+				return True
+	return False
+
+#cleaned up verson of d1
+def duplicates_1b(L):
+	n = len(L)
+	return any(i!=j and L[i] == L[j] for i in range(n) for j in range(n)
+def duplicates_2(L):
+	n = len(L)
+	for i in range(1,n):
+		for j in range(i):
+			if L[i] == L[j]:
+				return True
+	return false
+
+#cuts redundant checks for dupilicates
+# runtime is k^2/2 - k/2 +2
+
+#other way of writing it/cleaned up way
+def duplicates_3(L):
+	n = len(L)
+	return any(L[i] == L[j] for i in range(1,n) for j in range(i))
+# runtime is k^2/2 - k/2 +2
+
+
+V6 - TIME MODULE - DUPLICATES:
+import time
+from func import func
+def functionrunner(func, args)
+	start = time.time()
+	func(args)
+	end = time.time()
+
+
+
+
+V7 - BIG O ANALYSIS - DEFINNITION
+2 goals of big o notation
+1) hide constants and lower order terms
+2)describe the order of growth as n gets large
+
+if f(n) = O(g(n)), there exist constants no and c such that f(n) <= g(n), n>n.
+
+graph:
+
+cn^2
+|  |  |
+|  |  | <-5n^2 +10n +100
+|  |  /
+|  | /
+|  |/
+| /| <- intersect is n.
+|/ /
+| /
+|/
+|
+
+5n^2 + 10n + 100 <= cn^2, n>n.
+pick c >5 so c=6, yk that 6n^2 will grow larger than 5^2
+
+if f(n) <= cg(n), n>n. is true for *ANY* constants c and n., then f(n) = O(n)? True.
+
+
+
+
+
+V8 - BIG O ANALYSIS - EXAMPLES
+
+f(n) = O(something that will eventually surpass f(n))
+ - O(something) is called the constraight, it can be strict (what we use for big O notation, or lose like f(n) = n, we could say n = O(n^2) for a lose constraint
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

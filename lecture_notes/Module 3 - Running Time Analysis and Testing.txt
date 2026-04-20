@@ -1,0 +1,17 @@
+Module 3 - Running Time Analysis and Testing
+
+atomic operations
+	10 % 2 is 1, 0 == 1 is 1 together 10%2==1 is cost of 2
+
+Big O (upper bounds) - Worse case #remember rate of growth factorial>>exponent>>polynomial>>log>>?
+Big Theta (lower bounds) - Best case
+Big Omega (tight bounds) - Average case
+
+- list access is instant (constant time O(1))
+- compare O notations graphically
+
+membership testing (item in L) is i? n? - depends on its location (worst case is n)
+
+
+
+

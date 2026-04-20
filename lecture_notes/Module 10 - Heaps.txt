@@ -1,0 +1,39 @@
+Priority Queue
+- element with highest priority is first to leave list
+
+Heap order
+- big items on bottom
+- put the heap entries(bigger entries) in a list - puts big ones on bottom
+
+putting it into a list?
+parent (i-1)//2
+node i
+left child 2i+1
+right child 2i+2
+
+- putting it in levels
+
+insert(Upheap)
+- add it to end if it is greater
+- if its less, "to insert a new node, we append it to the list and then repeated swap it with its parent until it is heap-ordered --- o(logn)
+	is logn bc height of tree is logn and it goes up only for the 	height of the tree/ doesn't "explore" other side (crazy words 	there)
+
+swap code = _swap(self, a,b): L = self._entries L[a], L[b] = L[b], L[a]
+_upheap calls swap
+
+extract min(downheap)
+- swap it to the bottom bc leaves are easiest nodes to remove
+- swap with lowest one to keep it in heap order, so always left side
+
+convert a BST into a heap using _downheapify
+
+
+
+
+
+To remove in a max-heap:
+Move the last item to the front (by swapping root and last child, not least child, least only if binary)
+Repeatedly down-heap with the bigger child
+
+
+

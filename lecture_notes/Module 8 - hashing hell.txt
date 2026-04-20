@@ -1,0 +1,47 @@
+Mapping and hash tables
+
+simple search - n
+binary search - logn
+hashing - 1
+
+dictionaries
+
+Mapping:
+key : value
+each spot in hash table is a 'bucket'
+mapping between a key and a bucket is called the hash function
+
+put(key, value)
+get(key)
+
+for key in d.keys
+for value in d.values
+for k,v in d.items
+
+hash collision
+- multiple in same bucket
+- h(k1) == h(k2) when k1!=k2 -- example was logging in using someone elses password
+
+hash collision miigating techniques:
+- separate chaining - open hashing (linked lists)
+- open addressing - closed hashing --- linear probing, quadratic probing, double hashing
+
+
+
+
+Lecture 2:
+separate chaining - buckets - open hashing
+
+open addressing - closed hashing - linear probing
+k%m ==> k+1 % m
+- clustering makes it problematic, and you need to keep looking to find next free slot
+solution is quadratic probing
+better solution is rehashing:
+cost o(n)
+lazy update average case - o(1)
+when to rehash
+- load factor = num /capacity
+
+cant/stupidish to rehash mutable list/set bc it will change them, you hash tuples
+
+

@@ -1,0 +1,94 @@
+Module 6 - Searching and Sorting
+
+
+
+next class webx
+implement selectin sort as min where you need to reverse the code
+
+
+
+
+SEARCHING
+Linear Search - o(n)
+Binary Search - 0(n)
+   only in a sorted list
+   reducing space until you find the element. done recursively
+	def binary_search(L,item):
+		mid = len(L)/2
+		if item> L[mid]
+			binary_search(L[mid:], item) #list slicing, o(n) time bc you are copying and making a new list with each element
+		if item< L[mid]:
+			binary_search(L[o:mid],item)
+		if item == L[mid]:
+			return True
+   how to improve?
+	always acess original list, just change range of elements changing low and high variables
+	this way is log n because we are decreasing number of steps by half each time #look at slides
+Tail Recusion - using for loop #look at slides
+
+
+SORTING
+Bubble Sort - o(n^2)
+- a<b and b<c then a<c, if neighbors are sorted the whole thing is sorted
+- sorting neighbor one at a time is o(n-1) using len-1 as range
+- range lenL - 1 - iterator gets rid of repeated steps, bc once sorted you dont need to worry about the end elements anymore
+	* invariant, meaning true at any number of calls
+check if its already sorted
+
+Selection Sort - 
+sorting by finding max or min number and changing the space you are sorting and the already sorted
+if already in max position dont need to swap
+still o of n squared
+ - rewriting it to go by min instead of by max, want to reverse how you read
+
+Insertion Sort - 
+sort as you read the list, 
+L[j], L[j+1] = L[j+1], L[j] #python doesn't need temp variable, this code swaps the values, bc python takes it as a tuple
+a, b
+b = (b+a) - b #internship question of swapping without using a third variable (temp) or python
+
+
+
+sort will modify the existing list, sorted will create a new list
+
+
+
+
+MOD 6 LECTURE 2::::
+Space complexity
+- amount of memory used
+
+
+stable and unstable
+- sorting a list with 2 of the same number
+- selection sort unstable, order of same numbers are not preserved
+- bubble sort is preserved so its stable
+- insertion sort order is also preserved order, stable
+- matters bc it may have been entered in alphabetical order, names and grades example
+
+
+- rabbits and turtles, 
+- flipped end you are iterating through in bubble sort to make it faster ( cocktail sort) - 3 loops but still n^2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

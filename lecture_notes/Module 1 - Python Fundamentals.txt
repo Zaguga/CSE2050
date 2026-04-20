@@ -1,0 +1,96 @@
+Module 1 - Python Fundamentals
+1/23/2025
+
+type(x) #returns type of variable x
+x= isinstance(5, int) #sets x to true bc 5 is an int
+
+x = some value input
+creates a new object in memory for it each time you do it
+x[a] = 4
+is updating the current object, b/c its a malleable data form
+what happens when you do
+x=4
+a=x
+they both point to the same location
+HOWEVER
+x=(1,2,3)
+a=copy(x)
+creates a different object for a that's a copy of x
+
+None type is just like null, its a empty variable
+
+bool(1) #True
+bool(0) #False
+bool([]) #False, used to check if a list is empty
+- others on slide
+
+- operators
+
+list can have duplicates, sets cannot
+#create table comparing different data structures, and their operations
+
+tuple is immutable
+used with return x,y #returns a tuple
+a,b = function()
+x is a b is y
+
+sequence slice
+[start:stop:2(by2)/-1(reverse)]
+#stop is excluded
+
+if
+if #this one is linked to the else
+else 
+
+if
+	if
+	else
+elif
+else
+
+
+range(start,stop,step)
+#stop is excluded
+for i in range(len(L)) #i is indexes
+for i in list #i is data
+for key in dict:
+for key, value in dict:
+
+#use/experiment with id(data) to see where its stored during each step of code
+#draw memory grids
+#pass by value vs pass by memory object/reference
+function(a): a = 10		function(a): a.append(5)
+a = 1			vs		a= [1,2,3]
+function(a)			function(a)
+print(a) #prints 1		print(a) # prints [1,2,3,5]
+
+import math
+import math as ml
+from math import pi as p
+
+if__name__=='__main__':
+
+RANDOM*
+
+files - need to open() and close() when done 
+
+-------
+debugging:
+try:
+   print(x)
+except:
+   print("An exception occurred")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
